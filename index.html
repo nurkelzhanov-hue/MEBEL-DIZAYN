@@ -20,6 +20,7 @@ window.__SITE = {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
 <title>Mebel Studio</title>
+<meta name="author" content="KELJANOV NURMUXAMMEDDIN">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap">
 <style>/* Mebel Studio — showroom stil: jıllı aq, grafit, qum bej, tábiyiy emen, qara aksent, bronza detallar */
@@ -49,7 +50,7 @@ label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px
 .tg-row{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--ink);min-height:44px;margin:6px 0 0}
 /* shell */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700;text-decoration:none;margin-right:auto}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;min-width:0;overflow:hidden;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700;text-decoration:none;margin-right:auto}
 .brand svg{width:30px;height:30px}
 .langs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .langs button{border:0;border-radius:0;min-height:34px;padding:4px 10px;font-size:12px;background:transparent}
@@ -169,16 +170,101 @@ tr.cg td{font-weight:700;background:var(--bg)}
 .i18n3 span{font-size:11px;font-weight:700;color:var(--mute)}
 .skeleton{color:var(--mute);padding:40px 0;text-align:center}
 @media(prefers-reduced-motion:no-preference){.fade{animation:fd .25s ease}@keyframes fd{from{opacity:0;transform:translateY(4px)}}}
+.credit{max-width:1240px;margin:0 auto;padding:18px max(4vw,14px) 26px;text-align:center;font-size:12px;letter-spacing:.06em;color:var(--mute);border-top:1px solid var(--line)}.credit b{color:var(--bronze);font-weight:700}
+.drawer .credit{border:0;margin-top:auto;padding:16px 10px 4px;text-align:left}
+.backbtn{min-height:40px;padding:6px 14px 6px 10px;gap:4px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;flex:none}
+.backbtn:hover{border-color:var(--bronze)}
+.backbtn[hidden]{display:none}
+@media(max-width:520px){.backbtn span{display:none}.backbtn{padding:6px 10px}.brand{gap:6px}.brand span{font-size:18px;overflow:hidden;text-overflow:ellipsis}.brand svg{width:26px;height:26px;flex:none}.top{gap:6px}.langs button{padding:4px 8px}}
+
+/* ===================== v2: showroom dizayn ===================== */
+:root{--gold:#b08a57;--gold2:#d6b17a;--night:#1d1b18;--night2:#2a2621;--r:18px;--sh:0 1px 2px #0000000a,0 10px 30px -12px #3a2a1433}
+body{background:radial-gradient(1200px 600px at 85% -10%,#efe3d1 0,transparent 60%),var(--bg)}
+html.tg-dark body{background:var(--bg)}
+.top{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.4) blur(14px)}
+.brand span{background:linear-gradient(90deg,var(--ink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;text-transform:none;letter-spacing:.06em}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor;opacity:.7}
+.eyebrow.light{color:var(--gold2)}
+.btn.gold,button.gold{background:linear-gradient(135deg,#c9a46c,#9c7a4f);color:#fff;border:0;box-shadow:0 8px 22px -8px #9c7a4fcc}
+.btn.gold:hover{filter:brightness(1.06)}
+.btn.outline-light{background:transparent;color:#f3ebe0;border-color:#ffffff40}
+.btn.outline-light:hover{border-color:var(--gold2);color:#fff}
+.pri{background:linear-gradient(135deg,#2b2a28,#45403a);border-color:#2b2a28}
+html.tg-dark .pri{background:var(--graph)}
+/* hero */
+.hero2{margin:-18px calc(-1*max(4vw,14px)) 0;padding:clamp(26px,5vw,64px) max(4vw,14px) clamp(30px,5vw,70px);background:radial-gradient(900px 500px at 78% 30%,#5a4630 0,transparent 60%),radial-gradient(600px 400px at 10% 100%,#3b2f22 0,transparent 70%),linear-gradient(160deg,var(--night),var(--night2));color:#f3ebe0;position:relative;overflow:hidden}
+.hero2::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero2-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center;position:relative;z-index:1}
+@media(max-width:860px){.hero2-in{grid-template-columns:minmax(0,1fr)}}
+.hero2 h1{color:#fff;font-size:clamp(34px,6vw,64px);margin:10px 0 12px}
+.hero2 p{color:#d8cdbf;font-size:17px;max-width:34em}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px;max-width:520px}
+.kpis div{border-left:1px solid #ffffff26;padding-left:12px}.kpis b{display:block;font:600 30px "Cormorant Garamond",serif;color:var(--gold2)}.kpis span{font-size:12px;color:#bfb2a2}
+.hero2-vis{position:relative}
+.showroom{position:relative;height:clamp(300px,42vw,460px);border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,#fff7ec 0,#efe4d4 45%,#d9c9b3 100%);box-shadow:0 40px 80px -30px #000c,0 0 0 1px #ffffff1a inset}
+.showroom canvas{display:block;width:100%;height:100%}
+.hero-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:28px}
+.hero-fallback .render,.hero-fallback svg{width:100%;height:100%}
+.hero-cap{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#1d1b18b3;backdrop-filter:blur(10px);color:#fff;font-weight:700;font-size:14px}
+.hero-cap a{color:var(--gold2);text-decoration:none;white-space:nowrap}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.dots button{width:9px;height:9px;min-height:0;padding:0;border-radius:9px;border:0;background:#ffffff40;transition:width .3s}
+.dots button.on{width:26px;background:var(--gold2)}
+/* bólim baslamaları */
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.sec-h h2{margin-top:4px}
+.sec{margin-top:clamp(28px,4vw,48px)}
+/* bannerler */
+.banner{min-height:170px;border-radius:20px;padding:20px;background:linear-gradient(140deg,#2b2621,#4b3e30)}
+.banner.b1{background:linear-gradient(140deg,#3a3b3e,#5d5a54)}.banner.b2{background:linear-gradient(140deg,#4d5440,#7a7d62)}
+.banner .bn{font:600 40px "Cormorant Garamond",serif;color:#ffffff30;position:absolute;right:16px;top:6px}
+.banner h3{font-size:24px}
+/* kartochkalar */
+.card{border-radius:var(--r);transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+a.card:hover,button.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px #3a2a1466;border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+.thumb{background:radial-gradient(ellipse at 50% 92%,#fffaf2 0,#f1e8db 55%,#e6d8c4 100%);border-radius:14px;position:relative;overflow:hidden}
+html.tg-dark .thumb{background:radial-gradient(ellipse at 50% 92%,#3a342c 0,#2a2520 70%)}
+.thumb::after{content:"";position:absolute;left:12%;right:12%;bottom:7%;height:7%;border-radius:50%;background:radial-gradient(ellipse,#00000030,transparent 70%);z-index:0}
+.thumb .render{position:relative;z-index:1;width:100%;height:100%;display:grid;place-items:center;padding:6% 8% 9%;transition:transform .35s ease}
+.thumb .render svg{width:100%;height:100%;filter:drop-shadow(0 6px 8px #0000002a)}
+a.card:hover .thumb .render{transform:scale(1.04)}
+.thumb.sm{aspect-ratio:16/10;margin-top:8px}
+.cats .nm{font-size:16px}.cnt{font-size:12px;font-weight:700;color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);padding:3px 9px;border-radius:999px}
+.style-card{width:230px;display:flex;flex-direction:column;gap:6px;text-decoration:none;padding:12px}
+.style-card small{color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{color:var(--ink)}.icard .price{font-size:17px}
+.tag{background:color-mix(in srgb,var(--gold) 9%,var(--paper));border-color:color-mix(in srgb,var(--gold) 22%,var(--line))}
+.step{position:relative;overflow:hidden}.step .n{font-size:46px;line-height:1;background:linear-gradient(135deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta-band{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:clamp(22px,4vw,40px);border-radius:24px;background:radial-gradient(600px 300px at 90% 0,#5a4630,transparent 70%),linear-gradient(140deg,var(--night),var(--night2));color:#f3ebe0}
+.cta-band h2{color:#fff}.cta-band p{color:#cdbfae;max-width:40em}
+/* tómengi menyu — qalqıp turǵan */
+.bnav{left:10px;right:10px;bottom:calc(8px + var(--safe-b));border:1px solid var(--line);border-radius:22px;padding:5px;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(14px);box-shadow:0 14px 34px -14px #3a2a1466;max-width:640px;margin:0 auto}
+.bnav a{border-radius:16px;transition:background .2s,color .2s}
+.bnav a.on{background:linear-gradient(135deg,#2b2a28,#4a443c);color:#f3ebe0}.bnav a.on svg{color:var(--gold2)}
+html.tg-dark .bnav a.on{background:var(--gold);color:#fff}
+body{padding-bottom:calc(92px + var(--safe-b))}
+/* jumsaq kóriniw */
+@media(prefers-reduced-motion:no-preference){
+ .grid>.card,.steps>.card,.styles-row>.card{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0ms)}
+ .grid>.card:nth-child(2){--d:40ms}.grid>.card:nth-child(3){--d:80ms}.grid>.card:nth-child(4){--d:120ms}.grid>.card:nth-child(5){--d:160ms}.grid>.card:nth-child(n+6){--d:200ms}
+ @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+ .hero2 h1,.hero2 p,.kpis{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}.hero2 p{animation-delay:.08s}.kpis{animation-delay:.16s}
+}
+.credit{border-top:0;padding-bottom:8px}
+@media(max-width:640px){.grid.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid.cats .card{padding:8px}.cats .nm{font-size:13.5px}.cats .thumb{aspect-ratio:1/1}.showroom{height:330px}.kpis b{font-size:24px}}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 <header class="top">
+  <button class="backbtn" id="backBtn" aria-label="Back" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="backTxt"></span></button>
   <a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="22" rx="3" fill="#b98a5b"/><rect x="6" y="9" width="9" height="16" rx="1.5" fill="#e6cfae"/><rect x="17" y="9" width="9" height="7" rx="1.5" fill="#e6cfae"/><rect x="17" y="18" width="9" height="7" rx="1.5" fill="#e6cfae"/><rect x="12.5" y="15" width="1.4" height="5" rx=".7" fill="#2b2a28"/><circle cx="27" cy="6" r="3.5" fill="#9c7a4f"/></svg><span id="brandName">Mebel Studio</span></a>
   <div class="langs" id="langs"><button data-l="kaa">QQ</button><button data-l="uz">UZ</button><button data-l="ru">RU</button></div>
   <button class="ghost sm" id="menuBtn" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 <main id="main"><div class="skeleton">…</div></main>
+<footer class="credit">© 2026 Mebel Studio · <b>BY KELJANOV NURMUXAMMEDDIN</b></footer>
 <nav class="bnav" id="bnav"></nav>
 <div class="drawer" id="drawer"><nav id="drawerNav"></nav></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
@@ -875,7 +961,8 @@ function setWP(p) { WP = p; saveWP(); }
 function projectData(p) { const ph = p.photo && /^\/uploads\//.test(p.photo.src || '') ? p.photo : null; return { items: p.items, versions: p.versions || [], roomId: p.roomId || null, opts: p.opts || {}, photo: ph }; }
 
 /* kórinis járdemshileri */
-function thumbSVG(gens) { try { const g = gens && gens[0]; if (!g) return ''; const it = mkItem(g.t, g.v, g.o, g.acc); return E.drawSVG(E.gen(it), 'front', { dims: false }); } catch { return ''; } }
+const realCache = new Map();
+function thumbSVG(gens) { try { const g = gens && gens[0]; if (!g) return ''; const k = JSON.stringify([g.t, g.v, g.o]); if (!realCache.has(k)) { const it = mkItem(g.t, g.v, g.o, g.acc); realCache.set(k, '<div class="render">' + E.realSVG(E.gen(it), 520).svg + '</div>'); if (realCache.size > 300) realCache.delete(realCache.keys().next().value); } return realCache.get(k); } catch { return ''; } }
 function visual(obj, gens) { if (obj && imgOk(obj.image)) return `<img src="${esc(obj.image)}" alt="" loading="lazy">`; return thumbSVG(gens) || `<div class="ph">${icon('image')}</div>`; }
 const specCache = new Map();
 function estimate(gens) {
@@ -923,14 +1010,36 @@ function shell() {
   const h = location.hash || '#/';
   $('#bnav').innerHTML = NAV.map(([href, ic, k]) => `<a href="${href}" class="${(href === '#/' ? h === '#/' : h.startsWith(href)) ? 'on' : ''}">${icon(ic)}<span>${esc(t(k))}</span></a>`).join('');
   const admin = S.user && (S.user.role === 'admin' || S.user.role === 'manager');
-  $('#drawerNav').innerHTML = `<div class="who"><b>${esc(S.user ? S.user.name || S.user.username || '—' : t('guest'))}</b><br><small>${S.user ? esc(t('r_' + S.user.role)) : ''}</small></div>` +
+  $('#drawerNav').innerHTML = `<div class="who"><b>${esc(S.user && (S.user.name || S.user.username) || t('guest'))}</b><br><small>${S.user ? esc(t('r_' + S.user.role)) : ''}</small></div>` +
     MENU.map(([href, k]) => `<a href="${href}" class="${h === href ? 'on' : ''}">${esc(t(k))}</a>`).join('') + (admin ? `<a href="#/admin">${esc(t('nav_admin'))}</a>` : '') +
-    (!S.user && S.cfg.devLogin ? `<button id="devLogin" style="margin-top:12px">${esc(t('dev_login'))}</button>` : '') + (S.user && !S.tg?.initData ? `<button id="logoutBtn" style="margin-top:12px">${esc(t('logout'))}</button>` : '');
+    (!S.user && S.cfg.devLogin ? `<button id="devLogin" style="margin-top:12px">${esc(t('dev_login'))}</button>` : '') + (S.user && !S.tg?.initData ? `<button id="logoutBtn" style="margin-top:12px">${esc(t('logout'))}</button>` : '') + '<div class="credit">BY <b>KELJANOV NURMUXAMMEDDIN</b></div>';
   const dl = $('#devLogin'); if (dl) dl.onclick = async () => { try { const r = await api('POST', '/api/auth/dev', { id: 'browser', name: 'Test', role: 'admin' }); S.token = r.token; S.user = r.user; store.set('ms_token', r.token); closeDrawer(); render(); } catch (e) { toast(errMsg(e)); } };
   const lo = $('#logoutBtn'); if (lo) lo.onclick = async () => { try { await api('POST', '/api/logout'); } catch {} S.token = null; S.user = null; store.set('ms_token', null); closeDrawer(); render(); };
   $('#brandName').textContent = setting('company').name || t('app');
 }
 function closeDrawer() { $('#drawer').classList.remove('open'); }
+/* Artqa qaytıw: qosımsha ishindegi tariyx, bolmasa mantıqlı ata-ana bet */
+const navStack = [];
+function trackNav() {
+  const h = location.hash || '#/';
+  if (navStack.length > 1 && navStack[navStack.length - 2] === h) navStack.pop();
+  else if (navStack[navStack.length - 1] !== h) navStack.push(h);
+  if (navStack.length > 50) navStack.splice(0, navStack.length - 50);
+}
+function parentOf(h) {
+  const p = h.replace(/^#/, '') || '/'; let m;
+  if ((m = p.match(/^\/item\/([\w-]+)/))) { const it = byKey('items', m[1]); return it ? '#/catalog/' + it.cat : '#/catalog'; }
+  if (/^\/style\//.test(p)) return '#/styles';
+  if (/^\/catalog\/./.test(p)) return '#/catalog';
+  if (/^\/admin\/./.test(p)) return '#/admin';
+  return '#/';
+}
+function goBack() {
+  const modals = $$('.modal'); if (modals.length) { modals[modals.length - 1].remove(); return; }
+  if ($('#drawer').classList.contains('open')) { closeDrawer(); return; }
+  const h = location.hash || '#/'; if (h === '#/' || h === '#') return;
+  if (navStack.length > 1) history.back(); else { navStack.length = 0; location.replace(parentOf(h)); }
+}
 let cleanup = null;
 async function render() {
   if (cleanup) { try { cleanup(); } catch {} cleanup = null; }
@@ -943,7 +1052,8 @@ async function render() {
     try { const c = await r.fn(main, m.slice(1).map(decodeURIComponent)); if (typeof c === 'function') cleanup = c; }
     catch (e) { console.error(e); main.innerHTML = `<p class="err">${esc(errMsg(e))}</p>`; }
     main.classList.remove('fade'); void main.offsetWidth; main.classList.add('fade');
-    if (S.tg && S.tg.BackButton) { try { h === '/' ? S.tg.BackButton.hide() : S.tg.BackButton.show(); } catch {} }
+    const home = h === '/'; const bb = $('#backBtn'); if (bb) { bb.hidden = home; $('#backTxt').textContent = t('back'); bb.setAttribute('aria-label', t('back')); }
+    if (S.tg && S.tg.BackButton) { try { home ? S.tg.BackButton.hide() : S.tg.BackButton.show(); } catch {} }
     window.scrollTo(0, 0); return;
   }
   main.innerHTML = `<p class="note">404</p>`;
@@ -951,13 +1061,14 @@ async function render() {
 const needLogin = el => { el.innerHTML = `<div class="card"><h2>${esc(t('login'))}</h2><p>${esc(t('need_login'))}</p></div>`; };
 
 Object.assign(MS, { E, $, $$, esc, store, S, t, tx, money, unitPrice, fmtN, usd, imgOk, api, toast, errMsg, haptic, loadLang, C, byKey, setting, applyContent, mkItem, autoPlace, blankProject, wp, saveWP, setWP, projectData,
-  thumbSVG, visual, estimate, swatchSVG, icon, chips, stackTable, modal, route, render, shell, closeDrawer, needLogin, OPT0, uid, specCache });
+  thumbSVG, visual, estimate, swatchSVG, icon, chips, stackTable, modal, route, render, shell, closeDrawer, goBack, trackNav, parentOf, needLogin, OPT0, uid, specCache });
 })(window.MS);
 </script>
 <script>/* Mebel Studio — kórsetiw betleri: bas bet, katalog, stiller, materiallar, reńler, furnitura, islep shıǵarıw, qollanba, biz haqqımızda */
 'use strict';
 (function (MS) {
 const { E, $, $$, esc, S, t, tx, money, unitPrice, C, byKey, setting, mkItem, visual, estimate, swatchSVG, icon, chips, stackTable, route, imgOk, wp, saveWP, toast } = MS;
+const $$_ = $$;
 
 const catName = k => tx((byKey('categories', k) || {}).name);
 const styleName = k => tx((byKey('styles', k) || {}).name);
@@ -982,19 +1093,39 @@ function openInStudio(it, replace) {
 MS.openInStudio = openInStudio;
 
 /* Bas bet */
+const SHOW = [
+  { key: 'kt_l', t: 'asuy_L', v: {}, o: { kd: 'aq', ft: 'mdf_e', fd: 'shalfey', hand: 'gola', tt: 'top_kvars', td: 'mramor_aq', fin: 'mat', led: true } },
+  { key: 'wr_sliding', t: 'kupe', v: { fill: 'aralas' }, o: { kd: 'yongoq', ft: 'shpon', fd: 'yongoq_am', hand: 'skoba', fin: 'mat' } },
+  { key: 'tv_slat', t: 'tv_wall', v: { pt: 'reyka', W: 3200 }, o: { kd: 'emen_t', ft: 'frez', fd: 'emen_t', hand: 'push', td: 'mramor_aq', led: true } },
+  { key: 'kt_island', t: 'asuy_ada', v: {}, o: { kd: 'antracit', ft: 'mdf_e', fd: 'antracit', hand: 'gola', tt: 'top_kera', td: 'mramor_aq', led: true } }
+];
 route(/^\/$/, (el) => {
-  const banners = C('banners'), it = C('items').find(x => x.key === 'kt_l') || C('items')[0];
-  el.innerHTML = `<section class="hero"><div><div class="eyebrow">${esc(setting('company').name || t('app'))}</div><h1>${esc(t('hero_title'))}</h1><p class="ink2" style="font-size:17px">${esc(t('hero_sub'))}</p>
-   <div class="row" style="margin-top:14px"><a class="btn pri" href="#/studio">${esc(t('cta_studio'))}</a><a class="btn" href="#/planner">${esc(t('nav_planner'))}</a><a class="btn" href="#/photo">${esc(t('nav_photo'))}</a><a class="btn" href="#/catalog">${esc(t('cta_catalog'))}</a></div></div>
-   <div class="vis">${it ? visual(it, it.gen) : ''}</div></section>
-  ${banners.length ? `<section class="sec"><div class="banners">${banners.map(b => `<a href="${esc(/^#\//.test(b.link || '') ? b.link : '#/')}"><div class="banner">${imgOk(b.image) ? `<img src="${esc(b.image)}" alt="">` : ''}<h3>${esc(tx(b.title))}</h3><p style="opacity:.85">${esc(tx(b.text))}</p></div></a>`).join('')}</div></section>` : ''}
-  <section class="sec"><div class="row sp"><h2>${esc(t('home_cats'))}</h2><a class="btn sm" href="#/catalog">${esc(t('all'))}</a></div>
-   <div class="grid">${C('categories').map(c => { const first = C('items').find(i => i.cat === c.key && i.gen); return `<a class="card icard" href="#/catalog/${c.key}"><div class="thumb">${visual(c, first && first.gen)}</div><div class="nm">${esc(tx(c.name))}</div><small>${C('items').filter(i => i.cat === c.key).length} ${esc(t('models'))}</small></a>`; }).join('')}</div></section>
-  <section class="sec"><div class="row sp"><h2>${esc(t('home_styles'))}</h2><a class="btn sm" href="#/styles">${esc(t('all'))}</a></div>
-   <div class="hscroll">${C('styles').map(s => `<a class="card icard" style="width:200px" href="#/style/${s.key}"><div class="pal">${(s.palette || []).map(c => `<span style="background:${esc(c)}"></span>`).join('')}</div><div class="nm">${esc(tx(s.name))}</div><small>${esc(tx(s.features))}</small></a>`).join('')}</div></section>
-  <section class="sec"><h2>${esc(t('home_how'))}</h2><div class="steps">${[1, 2, 3, 4].map(i => `<div class="card"><div class="n">0${i}</div><h3>${esc(t('how' + i))}</h3><p class="ink2">${esc(t('how' + i + 't'))}</p></div>`).join('')}</div>
-   <div class="row" style="margin-top:14px"><a class="btn" href="#/measure">${esc(t('nav_measure'))}</a><a class="btn" href="#/calc">${esc(t('nav_calc'))}</a><a class="btn" href="#/making">${esc(t('nav_making'))}</a></div></section>`;
+  const banners = C('banners'), cats = C('categories'), items = C('items'), styles = C('styles');
+  const nItems = items.length, nTypes = Object.keys(E.GEN).length;
+  el.innerHTML = `<section class="hero2"><div class="hero2-in">
+    <div class="hero2-txt"><div class="eyebrow light">${esc(setting('company').name || t('app'))}</div><h1>${esc(t('hero_title'))}</h1><p>${esc(t('hero_sub'))}</p>
+      <div class="row" style="margin-top:18px"><a class="btn gold" href="#/studio">${esc(t('cta_studio'))}</a><a class="btn outline-light" href="#/planner">${esc(t('nav_planner'))}</a><a class="btn outline-light" href="#/catalog">${esc(t('cta_catalog'))}</a></div>
+      <div class="kpis">${[[nItems, t('models')], [nTypes, t('types')], [styles.length, t('nav_styles')], ['3', t('lang')]].map(([n, l]) => `<div><b>${n}</b><span>${esc(l)}</span></div>`).join('')}</div></div>
+    <div class="hero2-vis"><div class="showroom" id="heroStage"><div class="hero-fallback">${thumbSVGfor(SHOW[0])}</div></div>
+      <div class="hero-cap"><span id="heroName">${esc(tx((byKey('items', SHOW[0].key) || {}).name))}</span><a id="heroLink" href="#/item/${SHOW[0].key}">${esc(t('more'))} →</a></div><div class="dots" id="heroDots">${SHOW.map((_, i) => `<button aria-label="${i + 1}" data-i="${i}" class="${i ? '' : 'on'}"></button>`).join('')}</div></div>
+  </div></section>
+  ${banners.length ? `<section class="sec"><div class="banners">${banners.map((b, i) => `<a href="${esc(/^#\//.test(b.link || '') ? b.link : '#/')}"><div class="banner b${i % 3}">${imgOk(b.image) ? `<img src="${esc(b.image)}" alt="">` : ''}<span class="bn">0${i + 1}</span><h3>${esc(tx(b.title))}</h3><p>${esc(tx(b.text))}</p></div></a>`).join('')}</div></section>` : ''}
+  <section class="sec"><div class="sec-h"><div><div class="eyebrow">${esc(t('nav_catalog'))}</div><h2>${esc(t('home_cats'))}</h2></div><a class="btn sm" href="#/catalog">${esc(t('all'))} →</a></div>
+   <div class="grid cats">${cats.map((c, i) => { const first = items.find(x => x.cat === c.key && x.gen); return `<a class="card icard cat-card" style="--d:${i * 40}ms" href="#/catalog/${c.key}"><div class="thumb">${visual(c, first && first.gen)}</div><div class="row sp"><div class="nm">${esc(tx(c.name))}</div><span class="cnt">${items.filter(x => x.cat === c.key).length}</span></div></a>`; }).join('')}</div></section>
+  <section class="sec"><div class="sec-h"><div><div class="eyebrow">${esc(t('style'))}</div><h2>${esc(t('home_styles'))}</h2></div><a class="btn sm" href="#/styles">${esc(t('all'))} →</a></div>
+   <div class="hscroll styles-row">${styles.map(s => { const ex = items.find(x => x.style === s.key && x.gen); return `<a class="card style-card" href="#/style/${s.key}"><div class="pal">${(s.palette || []).map(c => `<span style="background:${esc(c)}"></span>`).join('')}</div><div class="thumb sm">${ex ? visual(ex, ex.gen) : ''}</div><div class="nm">${esc(tx(s.name))}</div><small>${esc(tx(s.features))}</small></a>`; }).join('')}</div></section>
+  <section class="sec how"><div class="sec-h"><div><div class="eyebrow">${esc(t('app'))}</div><h2>${esc(t('home_how'))}</h2></div></div><div class="steps">${[1, 2, 3, 4].map(i => `<div class="card step"><div class="n">0${i}</div><h3>${esc(t('how' + i))}</h3><p class="ink2">${esc(t('how' + i + 't'))}</p></div>`).join('')}</div>
+   <div class="row" style="margin-top:16px"><a class="btn" href="#/measure">${esc(t('nav_measure'))}</a><a class="btn" href="#/calc">${esc(t('nav_calc'))}</a><a class="btn" href="#/photo">${esc(t('nav_photo'))}</a><a class="btn" href="#/making">${esc(t('nav_making'))}</a></div></section>
+  <section class="sec cta-band"><div><h2>${esc(t('pl_title'))}</h2><p>${esc(t('pl_sub'))}</p></div><a class="btn gold" href="#/planner">${esc(t('nav_planner'))} →</a></section>`;
+  // Ózi aylanatuǵın 3D showroom
+  let viewer = null, idx = 0, timer = null, tries = 0;
+  const showItem = i => { idx = i; const s = SHOW[i], it = mkItem(s.t, s.v, s.o); $('#heroName').textContent = tx((byKey('items', s.key) || {}).name) || E.tr('g_' + s.t); $('#heroLink').href = '#/item/' + s.key; $$('#heroDots button').forEach((b, k) => b.classList.toggle('on', k === i)); if (viewer) viewer.build(it, E.gen(it), false); else { const fb = $('.hero-fallback'); if (fb) fb.innerHTML = thumbSVGfor(s); } };
+  $('#heroDots').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; showItem(+b.dataset.i); clearInterval(timer); timer = setInterval(() => showItem((idx + 1) % SHOW.length), 7000); };
+  (function wait() { if (!$('#heroStage')) return; if (window.THREE && MS.Viewer) { viewer = MS.Viewer($('#heroStage'), { auto: true, zoom: innerWidth < 600 ? 1.3 : 1.18 }); if (viewer) { const fb = $('.hero-fallback'); if (fb) fb.remove(); showItem(0); } } else if (tries++ < 40) setTimeout(wait, 250); })();
+  timer = setInterval(() => showItem((idx + 1) % SHOW.length), 7000);
+  return () => { clearInterval(timer); if (viewer) viewer.dispose(); };
 });
+function thumbSVGfor(s) { return MS.thumbSVG([{ t: s.t, v: s.v, o: Object.assign({}, MS.OPT0, s.o) }]); }
 
 /* Katalog */
 route(/^\/catalog(?:\/([\w-]+))?$/, (el, [cat]) => {
@@ -1019,7 +1150,7 @@ route(/^\/item\/([\w-]+)$/, (el, [key]) => {
   const comp = gens.map(g => { const x = mkItem(g.t, g.v, g.o, g.acc), b = E.bbox(E.gen(x).p); return [esc(E.tr('g_' + g.t)), `${Math.round(b[1] - b[0])}×${Math.round(b[3])}×${Math.round(b[5] - b[4])}`, esc(E.cname(x.o.fd))]; });
   el.innerHTML = `<a class="btn sm ghost" href="#/catalog/${it.cat}">← ${esc(catName(it.cat))}</a>
   <div class="two" style="margin-top:12px"><div>
-    <div class="card"><div class="thumb" style="aspect-ratio:16/10">${visual(it, it.gen)}</div>${imgOk(it.image) ? '' : `<p class="note" style="margin-top:8px">${esc(t('no_photo'))}</p>`}</div>
+    <div class="card"><div class="thumb" style="aspect-ratio:16/10">${visual(it, it.gen)}</div>${imgOk(it.image) || S.cfg.static ? '' : `<p class="note" style="margin-top:8px">${esc(t('no_photo'))}</p>`}</div>
     ${gens.length ? `<div class="dwg" style="margin-top:12px">${gens.map(g => `<figure><figcaption>${esc(E.tr('g_' + g.t))}</figcaption>${E.drawSVG(E.gen(mkItem(g.t, g.v, g.o, g.acc)), 'front')}</figure>`).join('')}</div>` : ''}
   </div><div>
     <div class="eyebrow">${esc(catName(it.cat))} · ${esc(styleName(it.style))}</div><h1 style="margin:6px 0">${esc(tx(it.name))}</h1><p class="ink2">${esc(desc)}</p>
@@ -1043,7 +1174,7 @@ route(/^\/style\/([\w-]+)$/, (el, [key]) => {
   const ex = C('items').filter(i => i.style === key).slice(0, 8);
   const row = (k, v) => `<dt>${esc(t(k))}</dt><dd>${esc(tx(v))}</dd>`;
   el.innerHTML = `<a class="btn sm ghost" href="#/styles">← ${esc(t('nav_styles'))}</a><div class="two" style="margin-top:12px"><div>
-   ${imgOk(s.image) ? `<div class="card"><img src="${esc(s.image)}" alt="" style="width:100%;border-radius:10px"></div>` : `<div class="card"><div class="pal" style="height:140px">${(s.palette || []).map(c => `<span style="background:${esc(c)}"></span>`).join('')}</div><p class="note">${esc(t('no_photo'))}</p></div>`}
+   ${imgOk(s.image) ? `<div class="card"><img src="${esc(s.image)}" alt="" style="width:100%;border-radius:10px"></div>` : `<div class="card"><div class="pal" style="height:140px">${(s.palette || []).map(c => `<span style="background:${esc(c)}"></span>`).join('')}</div>${S.cfg.static ? '' : `<p class="note">${esc(t('no_photo'))}</p>`}</div>`}
    <div class="grid" style="margin-top:12px">${(s.palette || []).map(c => `<div class="card" style="padding:8px"><div class="swatch">${swatchSVG(c, 'plain', c)}</div><small>${esc(c)}</small></div>`).join('')}</div></div>
    <div><h1>${esc(tx(s.name))}</h1><p class="ink2" style="font-size:17px">${esc(tx(s.features))}</p><dl class="kv">${row('mats', s.materials)}${row('examples', s.furniture)}${row('walls', s.walls)}${row('lighting', s.light)}${row('combos', s.combos)}</dl><button class="pri" id="applyStyle">${esc(t('style_preset'))}</button></div></div>
    ${ex.length ? `<section class="sec"><h2>${esc(t('examples'))}</h2><div class="grid">${ex.map(itemCard).join('')}</div></section>` : ''}`;
@@ -1122,7 +1253,7 @@ route(/^\/making$/, (el) => {
   el.innerHTML = `<h1>${esc(t('nav_making'))}</h1><p class="ink2">${esc(t('making_intro'))}</p><div class="tl" style="margin-top:16px">${C('stages').map(s => {
     const fig = imgOk(s.image) ? `<img src="${esc(s.image)}" alt="">` : stageFig(s.fig);
     return `<div class="card stg"><div><div class="eyebrow">${esc(t('stage'))} ${s.n}</div><h3>${esc(tx(s.name))}</h3><p class="ink2">${esc(tx(s.text))}</p><dl class="kv"><dt>${esc(t('equip'))}</dt><dd>${esc(tx(s.equip))}</dd><dt>${esc(t('mats'))}</dt><dd>${esc(tx(s.mats))}</dd><dt>${esc(t('qc'))}</dt><dd>${esc(tx(s.qc))}</dd></dl></div>
-     <div class="fig">${fig || `<div class="ph"><span style="font:600 44px 'Cormorant Garamond',serif;color:var(--bronze)">${s.n}</span>${esc(t('no_photo'))}</div>`}</div></div>`; }).join('')}</div>`;
+     <div class="fig">${fig || `<div class="ph"><span style="font:600 44px 'Cormorant Garamond',serif;color:var(--bronze)">${s.n}</span>${S.cfg.static ? '' : esc(t('no_photo'))}</div>`}</div></div>`; }).join('')}</div>`;
 });
 
 /* Konstrukciya qollanbası */
@@ -1156,7 +1287,8 @@ const { E, $, $$, esc, S, t, tx, money, unitPrice, C, byKey, mkItem, wp, saveWP,
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* ===== 3D kóriwshi ===== */
-function Viewer(stage) {
+function Viewer(stage, vopts) {
+  vopts = vopts || {};
   const THREE = window.THREE; if (!THREE) return null;
   const R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; stage.prepend(R.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, .05, 80), lineM = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: .2 });
@@ -1209,7 +1341,7 @@ function Viewer(stage) {
   stage.addEventListener('wheel', e => { e.preventDefault(); sph.z = clamp(sph.z * (1 + e.deltaY * .001), .35, 2.5); }, { passive: false });
   function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   const ro = new ResizeObserver(resize); ro.observe(stage);
-  (function loop() { if (!alive) return; raf = requestAnimationFrame(loop); if (!stage.isConnected || stage.offsetParent === null) return; const d = tgt.r * sph.z * ((cam.aspect || 1) < 1 ? Math.min(2.4, 1 / cam.aspect * 1.15) : 1); cam.position.set(Math.sin(sph.t) * Math.sin(sph.p) * d, tgt.y + Math.cos(sph.p) * d, tgt.z + Math.cos(sph.t) * Math.sin(sph.p) * d); cam.lookAt(0, tgt.y, tgt.z); R.render(scene, cam); })();
+  (function loop() { if (!alive) return; raf = requestAnimationFrame(loop); if (!stage.isConnected || stage.offsetParent === null) return; if (vopts.auto && !drag) sph.t += .0035; const d = tgt.r * sph.z * (vopts.zoom || 1) * ((cam.aspect || 1) < 1 ? Math.min(2.4, 1 / cam.aspect * 1.15) : 1); cam.position.set(Math.sin(sph.t) * Math.sin(sph.p) * d, tgt.y + Math.cos(sph.p) * d, tgt.z + Math.cos(sph.t) * Math.sin(sph.p) * d); cam.lookAt(0, tgt.y, tgt.z); R.render(scene, cam); })();
   return { build, resize, cam: v => { sph.t = v === 'front' ? 0 : -.55; sph.p = v === 'front' ? 1.5 : 1.2; sph.z = 1; }, dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); R.dispose(); } };
 }
 
@@ -1267,7 +1399,7 @@ function wallSVG(room, w, items) {
   s += `<text x="${len / 2}" y="${H + fs * 1.6}" font-size="${fs}" text-anchor="middle" fill="#333">${w} · ${Math.round(len)} × ${Math.round(H)}</text>`;
   return s + '</svg>';
 }
-MS.roomSVG = roomSVG; MS.wallSVG = wallSVG; MS.planCheck = planCheck;
+MS.Viewer = Viewer; MS.roomSVG = roomSVG; MS.wallSVG = wallSVG; MS.planCheck = planCheck;
 
 /* ===== Bólmeler (server yamasa qurılma) ===== */
 async function listRooms() { if (S.user) { try { return await api('GET', '/api/rooms'); } catch {} } return store.get('ms_rooms', []); }
@@ -2145,7 +2277,7 @@ route(/^\/admin(?:\/(\w+))?$/, async (el, [tab]) => {
 (async function (MS) {
   const { S, store, api, loadLang, applyContent, render, $, $$ } = MS;
   const tg = S.tg;
-  if (tg) { try { tg.ready(); tg.expand(); document.documentElement.classList.add(tg.colorScheme === 'dark' ? 'tg-dark' : 'tg-light'); tg.BackButton.onClick(() => history.back()); tg.onEvent('themeChanged', () => { document.documentElement.classList.remove('tg-dark', 'tg-light'); document.documentElement.classList.add(tg.colorScheme === 'dark' ? 'tg-dark' : 'tg-light'); }); } catch {} }
+  if (tg) { try { tg.ready(); tg.expand(); document.documentElement.classList.add(tg.colorScheme === 'dark' ? 'tg-dark' : 'tg-light'); tg.BackButton.onClick(() => MS.goBack()); tg.onEvent('themeChanged', () => { document.documentElement.classList.remove('tg-dark', 'tg-light'); document.documentElement.classList.add(tg.colorScheme === 'dark' ? 'tg-dark' : 'tg-light'); }); } catch {} }
   try { S.cfg = await (await fetch('/api/config')).json(); } catch { S.cfg = {}; }
   // Kiriw: Telegram initData → server tekseredi; bolmasa saqlanǵan sessiya
   if (tg && tg.initData) { try { const r = await api('POST', '/api/auth/telegram', { initData: tg.initData }); S.token = r.token; S.user = r.user; store.set('ms_token', r.token); } catch (e) { console.warn('telegram auth', e.message); } }
@@ -2157,8 +2289,10 @@ route(/^\/admin(?:\/(\w+))?$/, async (el, [tab]) => {
   $('#langs').onclick = async e => { const b = e.target.closest('[data-l]'); if (!b) return; await loadLang(b.dataset.l); MS.specCache.clear(); if (S.user) { try { await api('PATCH', '/api/me', { lang: b.dataset.l }); } catch {} } render(); };
   $('#menuBtn').onclick = () => $('#drawer').classList.add('open');
   $('#drawer').onclick = e => { if (e.target.id === 'drawer' || e.target.closest('a')) MS.closeDrawer(); };
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { MS.closeDrawer(); $$('.modal').forEach(m => m.remove()); } });
-  window.addEventListener('hashchange', render);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { MS.closeDrawer(); $$('.modal').forEach(m => m.remove()); } if (e.altKey && e.key === 'ArrowLeft') MS.goBack(); });
+  window.addEventListener('hashchange', () => { MS.trackNav(); render(); });
+  $('#backBtn').onclick = () => MS.goBack();
+  MS.trackNav();
   render();
 })(window.MS);
 </script>
