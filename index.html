@@ -2,6 +2,9 @@
 <html lang="kaa">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <script>
 /* ===== SAYT SAZLAMALARI — tek usı jerdi ózgertiń ===== */
 window.__SITE = {
@@ -116,7 +119,7 @@ html.tg-dark .stage{background:linear-gradient(#2a2622,#1b1916)}
 .stage canvas{display:block;width:100%;height:100%}
 .stage .ov{position:absolute;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .stage .ov button{min-height:34px;padding:5px 11px;font-size:12px;background:#fffffff0;color:#232220;border-color:#0000}
-.vtabs{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}
+.vtabs{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.vtabs::-webkit-scrollbar{display:none}.vtabs>*{flex:none}
 .vtabs button[aria-selected=true]{background:var(--graph);color:var(--bg);border-color:var(--graph)}
 .dwg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .dwg figure,.sheets figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;color:#232220}
@@ -1206,7 +1209,7 @@ function Viewer(stage) {
   stage.addEventListener('wheel', e => { e.preventDefault(); sph.z = clamp(sph.z * (1 + e.deltaY * .001), .35, 2.5); }, { passive: false });
   function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   const ro = new ResizeObserver(resize); ro.observe(stage);
-  (function loop() { if (!alive) return; raf = requestAnimationFrame(loop); if (!stage.isConnected || stage.offsetParent === null) return; const d = tgt.r * sph.z; cam.position.set(Math.sin(sph.t) * Math.sin(sph.p) * d, tgt.y + Math.cos(sph.p) * d, tgt.z + Math.cos(sph.t) * Math.sin(sph.p) * d); cam.lookAt(0, tgt.y, tgt.z); R.render(scene, cam); })();
+  (function loop() { if (!alive) return; raf = requestAnimationFrame(loop); if (!stage.isConnected || stage.offsetParent === null) return; const d = tgt.r * sph.z * ((cam.aspect || 1) < 1 ? Math.min(2.4, 1 / cam.aspect * 1.15) : 1); cam.position.set(Math.sin(sph.t) * Math.sin(sph.p) * d, tgt.y + Math.cos(sph.p) * d, tgt.z + Math.cos(sph.t) * Math.sin(sph.p) * d); cam.lookAt(0, tgt.y, tgt.z); R.render(scene, cam); })();
   return { build, resize, cam: v => { sph.t = v === 'front' ? 0 : -.55; sph.p = v === 'front' ? 1.5 : 1.2; sph.z = 1; }, dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); R.dispose(); } };
 }
 
@@ -1899,11 +1902,12 @@ function Scene3D(stage, api) {
     const wallDefs = { A: { len: L, at: (s, y, w, h) => [s + w / 2, y + h / 2, -th / 2, w, h, th], n: [0, 0, 1], c: [L / 2, 0] }, C: { len: L, at: (s, y, w, h) => [L - s - w / 2, y + h / 2, W + th / 2, w, h, th], n: [0, 0, -1], c: [L / 2, W] },
       D: { len: W, at: (s, y, w, h) => [-th / 2, y + h / 2, W - s - w / 2, th, h, w], n: [1, 0, 0], c: [0, W / 2] }, B: { len: W, at: (s, y, w, h) => [L + th / 2, y + h / 2, s + w / 2, th, h, w], n: [-1, 0, 0], c: [L, W / 2] } };
     for (const [k, d] of Object.entries(wallDefs)) {
-      const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: wallHex, roughness: 1, transparent: true, opacity: 1 }), ops = (r.open || []).filter(o => o.wall === k && (o.type === 'door' || o.type === 'window')).sort((a, b) => a.pos - b.pos);
+      const g = new THREE.Group(), panes = [], mat = new THREE.MeshStandardMaterial({ color: wallHex, roughness: 1, transparent: true, opacity: 1 }), ops = (r.open || []).filter(o => o.wall === k && (o.type === 'door' || o.type === 'window')).sort((a, b) => a.pos - b.pos);
       const seg = (s, y, w, h) => { if (w <= 1 || h <= 1) return; const [x, yy, z, sx, sy, sz] = d.at(s, y, w, h); box(g, sx, sy, sz, x, yy, z, mat).raycast = () => {}; };
       let cur = 0; for (const o of ops) { seg(cur, 0, o.pos - cur, H); seg(o.pos, 0, o.w, o.elev); seg(o.pos, o.elev + o.h, o.w, H - o.elev - o.h);
-        const [x, yy, z, sx, sy, sz] = d.at(o.pos, o.elev, o.w, o.h); const pane = box(g, sx === th ? 20 : sx, sy, sz === th ? 20 : sz, x, yy, z, o.type === 'window' ? M('#bfe0ea', { op: .35, r: .05 }) : M('#8a5a3b', { r: .7 })); pane.raycast = () => {}; cur = o.pos + o.w; }
-      seg(cur, 0, d.len - cur, H); roomG.add(g); walls.push({ k, g, mat, n: d.n, c: d.c });
+        const [x, yy, z, sx, sy, sz] = d.at(o.pos, o.elev, o.w, o.h); const pm = o.type === 'window' ? new THREE.MeshStandardMaterial({ color: 0xbfe0ea, roughness: .05, transparent: true, opacity: .35 }) : new THREE.MeshStandardMaterial({ color: 0x8a5a3b, roughness: .7, transparent: true, opacity: 1 }); pm.userData.base = pm.opacity; panes.push(pm);
+        const pane = box(g, sx === th ? 20 : sx, sy, sz === th ? 20 : sz, x, yy, z, pm); pane.raycast = () => {}; cur = o.pos + o.w; }
+      seg(cur, 0, d.len - cur, H); roomG.add(g); walls.push({ k, g, mat, panes, n: d.n, c: d.c });
     }
     scene.add(roomG); setView(view);
   }
@@ -1924,13 +1928,14 @@ function Scene3D(stage, api) {
   function setView(v) { view = v; const L = room.L / 1000, W = room.W / 1000;
     if (v === 'top') { const a = stage.clientWidth / Math.max(1, stage.clientHeight), m = Math.max(L, W) * .62; ortho.left = -m * a; ortho.right = m * a; ortho.top = m; ortho.bottom = -m; ortho.position.set(L / 2, 20, W / 2); ortho.up.set(0, 0, -1); ortho.lookAt(L / 2, 0, W / 2); ortho.updateProjectionMatrix(); } }
   function camPos() { const L = room.L / 1000, W = room.W / 1000, H = room.H / 1000, tg = [L / 2, H * .38, W / 2];
-    if (view === 'persp') { const d = Math.max(L, W) * 1.25 * sph.z; return [[tg[0] + Math.sin(sph.t) * Math.sin(sph.p) * d, tg[1] + Math.cos(sph.p) * d, tg[2] + Math.cos(sph.t) * Math.sin(sph.p) * d], tg]; }
-    const wl = { A: [[L / 2, H * .5, W + Math.max(L, H) * .9], [L / 2, H * .45, 0]], C: [[L / 2, H * .5, -Math.max(L, H) * .9], [L / 2, H * .45, W]], D: [[L + Math.max(W, H) * .9, H * .5, W / 2], [0, H * .45, W / 2]], B: [[-Math.max(W, H) * .9, H * .5, W / 2], [L, H * .45, W / 2]] }[view];
+    if (view === 'persp') { const asp = cam.aspect || 1, d = Math.max(L, W) * 1.25 * sph.z * (asp < 1 ? Math.min(1.9, 1 / asp * .85) : 1); return [[tg[0] + Math.sin(sph.t) * Math.sin(sph.p) * d, tg[1] + Math.cos(sph.p) * d, tg[2] + Math.cos(sph.t) * Math.sin(sph.p) * d], tg]; }
+    const k_ = (cam.aspect || 1) < 1 ? Math.min(1.9, 1 / cam.aspect * .85) : 1;
+    const wl = { A: [[L / 2, H * .5, W + Math.max(L, H) * .9 * k_], [L / 2, H * .45, 0]], C: [[L / 2, H * .5, -Math.max(L, H) * .9 * k_], [L / 2, H * .45, W]], D: [[L + Math.max(W, H) * .9 * k_, H * .5, W / 2], [0, H * .45, W / 2]], B: [[-Math.max(W, H) * .9 * k_, H * .5, W / 2], [L, H * .45, W / 2]] }[view];
     return wl; }
   let alive = true, raf = 0;
   function frame() { if (!alive) return; raf = requestAnimationFrame(frame); if (!stage.isConnected || stage.offsetParent === null) return;
     let camera = cam; if (view === 'top') camera = ortho; else { const [p, tg] = camPos(); cam.position.set(...p); cam.lookAt(...tg); }
-    for (const w of walls) { const cp = camera.position, behind = (cp.x - w.c[0] / 1000) * w.n[0] + (cp.z - w.c[1] / 1000) * w.n[2] < 0; const op = view === 'top' ? .35 : behind ? .06 : 1; if (w.mat.opacity !== op) { w.mat.opacity = op; w.mat.depthWrite = op === 1; } }
+    for (const w of walls) { const cp = camera.position, behind = (cp.x - w.c[0] / 1000) * w.n[0] + (cp.z - w.c[1] / 1000) * w.n[2] < 0; const op = view === 'top' ? .35 : behind ? .06 : 1; if (w.mat.opacity !== op) { w.mat.opacity = op; w.mat.depthWrite = op === 1; for (const pm of w.panes) { pm.opacity = op === 1 ? pm.userData.base : Math.min(pm.userData.base, op); pm.depthWrite = op === 1 && pm.userData.base === 1; } } }
     if (helper) helper.update(); R.render(scene, camera); }
   frame();
   function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); setView(view); }
