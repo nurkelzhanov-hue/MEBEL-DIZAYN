@@ -1,0 +1,180 @@
+'use strict';
+// Katalog: 12 kategoriya hám modeller. gen — studiyada ashılatuǵın parametrlik mebeller; price — parametrlik emes ónimler ushın shamalı baha aralıǵı (swm).
+const L = (kaa, uz, ru) => ({ kaa, uz, ru });
+
+// Stil presetleri (materiallar hám reńler)
+const ST = {
+  minimal: { kd: 'aq', ft: 'mdf_e', fd: 'aq', hand: 'push', tt: 'top_kvars', td: 'mramor_aq', fin: 'super_mat' },
+  luxury: { kd: 'emen_q', ft: 'mdf_e', fd: 'pil', hand: 'skoba', tt: 'top_mramor', td: 'mramor_aq', fin: 'satin', cls: 'pre' },
+  modern_classic: { kd: 'aq', ft: 'mdf_e', fd: 'kashemir', hand: 'skoba', tt: 'top_kvars', td: 'mramor_aq', fin: 'mat' },
+  italian: { kd: 'antracit', ft: 'shpon', fd: 'yongoq_am', hand: 'gola', tt: 'top_kera', td: 'mramor_q', fin: 'mat', cls: 'pre' },
+  scandi: { kd: 'aq', ft: 'mdf_p', fd: 'aq', hand: 'teri', tt: 'top_agash', td: 'emen_t', fin: 'mat' },
+  japandi: { kd: 'emen_aq', ft: 'shpon', fd: 'emen_t', hand: 'jpull', tt: 'top_akr', td: 'krem', fin: 'mat' },
+  artdeco: { kd: 'qara', ft: 'akril', fd: 'kok', hand: 'skoba', tt: 'top_mramor', td: 'mramor_q', fin: 'gloss', cls: 'pre' },
+  organic: { kd: 'emen_t', ft: 'frez', fd: 'bej', hand: 'teri', tt: 'top_kvars', td: 'krem', fin: 'mat' },
+  contemporary: { kd: 'sur', ft: 'mdf_p', fd: 'antracit', hand: 'gola', tt: 'top_kvars', td: 'mramor_aq', fin: 'mat' },
+  industrial: { kd: 'agash_tut', ft: 'ldsp', fd: 'agash_tut', hand: 'skoba', tt: 'top_kera', td: 'beton', fin: 'textured' },
+  hightech: { kd: 'aq', ft: 'akril', fd: 'aq', hand: 'push', tt: 'top_hpl', td: 'qara', fin: 'gloss', led: true },
+  neoclassic: { kd: 'aq', ft: 'frez', fd: 'shalfey', hand: 'skoba', tt: 'top_mramor', td: 'mramor_aq', fin: 'satin' }
+};
+const o = (st, extra) => Object.assign({ bm: 'ldsp16', cls: 'std', led: false }, ST[st] || ST.minimal, extra || {});
+const G = (t, v, st, extra, acc) => ({ t, v: v || {}, o: o(st, extra), acc: acc || {} });
+
+const categories = [
+  { key: 'living', icon: 'sofa', name: L('Qonaq bólme', 'Mehmonxona', 'Гостиная'), desc: L('Qonaq bólme ushın stellajlar, TV zona, jurnal stolları — hár stilde.', 'Mehmonxona uchun stellajlar, TV zona, jurnal stollari — har xil uslubda.', 'Стеллажи, ТВ-зона и журнальные столы для гостиной в любом стиле.') },
+  { key: 'kitchen', icon: 'kitchen', name: L('As úy', 'Oshxona', 'Кухня'), desc: L('Tuwrı, L, U, G, aral hám parallel as úyler: modulları, stol ústi hám texnika orınları menen.', 'Toʻgʻri, L, U, G, orolli va parallel oshxonalar: modullar, stoleshnitsa va texnika joylari bilan.', 'Прямые, угловые, П- и G-образные, островные и параллельные кухни с модулями, столешницей и нишами под технику.') },
+  { key: 'hallway', icon: 'door', name: L('Dáliz', 'Dahliz', 'Прихожая'), desc: L('Kiyim, ayaq kiyim hám aynalı shkaflar — tar dálizge de sıyatuǵın.', 'Kiyim, poyabzal va oynali shkaflar — tor dahlizga ham sigʻadi.', 'Шкафы для одежды, обувницы и зеркальные шкафы — подходят и для узкой прихожей.') },
+  { key: 'bedroom', icon: 'bed', name: L('Jatın bólme', 'Yotoqxona', 'Спальня'), desc: L('Krovatlar, krovat janı tumbalar, komodlar hám shkaflar.', 'Krovatlar, krovat yoni tumbalari, komodlar va shkaflar.', 'Кровати, прикроватные тумбы, комоды и шкафы.') },
+  { key: 'tv', icon: 'tv', name: L('TV zona', 'TV zona', 'ТВ-зона'), desc: L('TV diywallar, asılǵan tumbalar, kamin hám LED jaqtılıq penen.', 'TV devorlar, osma tumbalar, kamin va LED yoritish bilan.', 'ТВ-стены, подвесные тумбы, камин и LED-подсветка.') },
+  { key: 'wardrobe', icon: 'wardrobe', name: L('Shkaf hám garderob', 'Shkaf va garderob', 'Шкафы и гардеробные'), desc: L('Kupe, esikli, múyesh, ashıq garderob sistemaları.', 'Kupe, eshikli, burchak, ochiq garderob tizimlari.', 'Купе, распашные, угловые шкафы и открытые гардеробные системы.') },
+  { key: 'kids', icon: 'kids', name: L('Balalar bólmesi', 'Bolalar xonasi', 'Детская'), desc: L('Eki qabatlı hám joqarı krovatlar, sabaq stolı, oyınshıq saqlaw.', 'Ikki qavatli va baland krovatlar, dars stoli, oʻyinchoq saqlash.', 'Двухъярусные кровати, кровати-чердаки, учебные столы и хранение игрушек.') },
+  { key: 'office', icon: 'desk', name: L('Úy kabineti', 'Uy kabineti', 'Домашний кабинет'), desc: L('Jumıs stolları, múyesh stol, kitap stellajları.', 'Ish stollari, burchak stol, kitob stellajlari.', 'Рабочие и угловые столы, книжные стеллажи.') },
+  { key: 'bathroom', icon: 'bath', name: L('Vanna bólmesi', 'Vannaxona', 'Ванная'), desc: L('Asılǵan tumbalar, aynalı shkafshalar, qalam shkaflar — ıǵalǵa shıdamlı materiallardan.', 'Osma tumbalar, oynali shkafchalar, qalam shkaflar — namlikka chidamli materiallardan.', 'Подвесные тумбы, зеркальные шкафчики, пеналы — из влагостойких материалов.') },
+  { key: 'dining', icon: 'table', name: L('As bólmesi', 'Ovqatlanish xonasi', 'Столовая'), desc: L('As stolları hám vitrinalar.', 'Ovqat stollari va vitrinalar.', 'Обеденные столы и витрины.') },
+  { key: 'balcony', icon: 'leaf', name: L('Balkon hám terrasa', 'Balkon va terrasa', 'Балкон и терраса'), desc: L('Balkon mebeli, saqlaw orınlı skameyka hám sırttaǵı as úy.', 'Balkon mebeli, saqlash joyli skameyka va tashqi oshxona.', 'Мебель для балкона, скамьи с хранением и уличная кухня.') },
+  { key: 'extra', icon: 'panel', name: L('Qosımsha', 'Qoʻshimcha', 'Дополнительно'), desc: L('Diywal panelleri, polkalar, bar stoykası hám jeke buyırtpa.', 'Devor panellari, polkalar, bar stoykasi va individual buyurtma.', 'Стеновые панели, полки, барные стойки и индивидуальные заказы.') }
+];
+
+const I = (key, cat, name, style, gen, tags, price) => ({ key, cat, name, style, gen: gen || null, tags: tags || [], price: price || null, image: '', desc: null });
+const living = (st) => [G('tv_wall', { pt: st === 'artdeco' || st === 'luxury' || st === 'italian' ? 'mramor' : st === 'minimal' || st === 'hightech' ? 'tegis' : 'reyka' }, st), G('jurnal', {}, st)];
+
+const items = [
+  // A. Qonaq bólme
+  I('lv_modern', 'living', L('Zamanagóy qonaq bólme', 'Zamonaviy mehmonxona', 'Современная гостиная'), 'contemporary', living('contemporary'), ['set', 'led']),
+  I('lv_luxury', 'living', L('Lyuks qonaq bólme', 'Lyuks mehmonxona', 'Роскошная гостиная'), 'luxury', living('luxury'), ['set', 'marble', 'premium']),
+  I('lv_minimal', 'living', L('Minimalist qonaq bólme', 'Minimalist mehmonxona', 'Минималистичная гостиная'), 'minimal', living('minimal'), ['set', 'handleless']),
+  I('lv_modclassic', 'living', L('Zamanagóy klassika', 'Zamonaviy klassika', 'Современная классика'), 'modern_classic', living('modern_classic'), ['set']),
+  I('lv_scandi', 'living', L('Skandinav qonaq bólme', 'Skandinav mehmonxona', 'Скандинавская гостиная'), 'scandi', [G('tumba_tv', {}, 'scandi'), G('stellaj', { n: 2 }, 'scandi'), G('jurnal', {}, 'scandi')], ['set', 'wood']),
+  I('lv_japandi', 'living', L('Japandi qonaq bólme', 'Japandi mehmonxona', 'Гостиная в стиле джапанди'), 'japandi', living('japandi'), ['set', 'wood']),
+  I('lv_contemporary', 'living', L('Kontemporari qonaq bólme', 'Kontemporari mehmonxona', 'Гостиная контемпорари'), 'contemporary', [G('tumba_tv', { m: 'asqish' }, 'contemporary'), G('stellaj', { n: 3, H: 1800 }, 'contemporary')], ['set']),
+  I('lv_italian', 'living', L('Italyan lyuks', 'Italyan lyuks', 'Итальянская роскошь'), 'italian', living('italian'), ['set', 'premium', 'marble']),
+  I('lv_organic', 'living', L('Organik zamanagóy', 'Organik zamonaviy', 'Органический модерн'), 'organic', living('organic'), ['set', 'wood']),
+  I('lv_artdeco', 'living', L('Ar-deko qonaq bólme', 'Ar-deko mehmonxona', 'Гостиная ар-деко'), 'artdeco', living('artdeco'), ['set', 'premium']),
+  I('lv_industrial', 'living', L('Industrial qonaq bólme', 'Industrial mehmonxona', 'Индустриальная гостиная'), 'industrial', [G('stellaj', { n: 3, dz: false }, 'industrial'), G('tumba_tv', {}, 'industrial'), G('jurnal', {}, 'industrial')], ['set', 'metal']),
+  I('lv_hightech', 'living', L('Xay-tek qonaq bólme', 'Xay-tek mehmonxona', 'Гостиная хай-тек'), 'hightech', living('hightech'), ['set', 'led', 'handleless']),
+  // B. As úy
+  I('kt_straight', 'kitchen', L('Tuwrı as úy', 'Toʻgʻri oshxona', 'Прямая кухня'), 'contemporary', [G('asuy_set', {}, 'contemporary')], ['compact']),
+  I('kt_l', 'kitchen', L('L tárizli as úy', 'L shaklidagi oshxona', 'Угловая кухня'), 'modern_classic', [G('asuy_L', {}, 'modern_classic')], ['corner']),
+  I('kt_u', 'kitchen', L('U tárizli as úy', 'U shaklidagi oshxona', 'П-образная кухня'), 'contemporary', [G('asuy_U', {}, 'contemporary')], ['corner', 'storage']),
+  I('kt_g', 'kitchen', L('G tárizli as úy', 'G shaklidagi oshxona', 'G-образная кухня'), 'italian', [G('asuy_G', {}, 'italian')], ['storage', 'bar']),
+  I('kt_island', 'kitchen', L('Aral (ostrov) as úy', 'Orolli oshxona', 'Кухня с островом'), 'minimal', [G('asuy_ada', {}, 'minimal')], ['island']),
+  I('kt_peninsula', 'kitchen', L('Yarım aral as úy', 'Yarim orolli oshxona', 'Кухня с полуостровом'), 'scandi', [G('asuy_yar', {}, 'scandi')], ['bar']),
+  I('kt_parallel', 'kitchen', L('Parallel as úy', 'Parallel oshxona', 'Параллельная кухня'), 'contemporary', [G('asuy_par', {}, 'contemporary')], ['storage']),
+  I('kt_open', 'kitchen', L('Ashıq as úy', 'Ochiq oshxona', 'Открытая кухня'), 'organic', [G('asuy_ada', { up: false }, 'organic')], ['island']),
+  I('kt_hidden', 'kitchen', L('Jasırın as úy', 'Yashirin oshxona', 'Скрытая кухня'), 'minimal', [G('asuy_set', {}, 'minimal', { hand: 'push', fd: 'kashemir' })], ['handleless']),
+  I('kt_handleless', 'kitchen', L('Tutqasız as úy (Gola)', 'Dastasiz oshxona (Gola)', 'Кухня без ручек (Gola)'), 'italian', [G('asuy_L', {}, 'italian', { hand: 'gola' })], ['handleless']),
+  I('kt_smart', 'kitchen', L('Aqıllı as úy', 'Aqlli oshxona', 'Умная кухня'), 'hightech', [G('asuy_L', {}, 'hightech', { led: true }, { sensor: 2, kargo: 1, qasiq: 1 })], ['led', 'smart']),
+  I('kt_marble', 'kitchen', L('Mramor as úy', 'Marmar oshxona', 'Кухня с мрамором'), 'luxury', [G('asuy_L', {}, 'luxury', { tt: 'top_mramor', td: 'mramor_aq' })], ['marble', 'premium']),
+  I('kt_wood', 'kitchen', L('Aǵash as úy', 'Yogʻoch oshxona', 'Деревянная кухня'), 'japandi', [G('asuy_set', {}, 'japandi', { ft: 'shpon', fd: 'emen_t' })], ['wood']),
+  I('kt_glass', 'kitchen', L('Shiyshe fasadlı as úy', 'Shisha fasadli oshxona', 'Кухня со стеклянными фасадами'), 'contemporary', [G('asuy_set', {}, 'contemporary', { ft: 'shiyshe', fd: 'antracit' })], ['glass']),
+  I('kt_minimal', 'kitchen', L('Minimalist as úy', 'Minimalist oshxona', 'Минималистичная кухня'), 'minimal', [G('asuy_set', { tall: false }, 'minimal')], ['handleless']),
+  // C. Dáliz
+  I('hw_modern', 'hallway', L('Zamanagóy dáliz', 'Zamonaviy dahliz', 'Современная прихожая'), 'contemporary', [G('prixojka', {}, 'contemporary')], ['mirror']),
+  I('hw_luxury', 'hallway', L('Lyuks dáliz', 'Lyuks dahliz', 'Роскошная прихожая'), 'luxury', [G('prixojka', { W: 1600 }, 'luxury', { led: true })], ['premium', 'led']),
+  I('hw_minimal', 'hallway', L('Minimalist dáliz', 'Minimalist dahliz', 'Минималистичная прихожая'), 'minimal', [G('prixojka', {}, 'minimal')], ['handleless']),
+  I('hw_builtin', 'hallway', L('Diywalǵa ornatılǵan shkaf', 'Devorga oʻrnatilgan shkaf', 'Встроенный шкаф'), 'contemporary', [G('kupe', { W: 1800, D: 600 }, 'contemporary')], ['builtin']),
+  I('hw_shoe', 'hallway', L('Ayaq kiyim shkafı', 'Poyabzal shkafi', 'Обувница'), 'scandi', [G('obuv', {}, 'scandi')], ['compact']),
+  I('hw_mirror', 'hallway', L('Aynalı shkaf', 'Oynali shkaf', 'Шкаф с зеркалом'), 'modern_classic', [G('kupe', { W: 1600, fill: 'ayna', D: 600 }, 'modern_classic')], ['mirror']),
+  I('hw_console', 'hallway', L('Asılǵan konsol', 'Osma konsol', 'Подвесная консоль'), 'minimal', [G('tumba_tv', { W: 1000, H: 300, D: 350, n: 2, m: 'asqish' }, 'minimal')], ['floating']),
+  I('hw_hanger', 'hallway', L('Ashıq ilgish', 'Ochiq ilgich', 'Открытая вешалка'), 'scandi', [G('ilgish', {}, 'scandi')], ['open']),
+  I('hw_hidden', 'hallway', L('Jasırın saqlaw', 'Yashirin saqlash', 'Скрытое хранение'), 'minimal', [G('shkaf', { W: 1200, n: 2, dr: 0 }, 'minimal', { hand: 'push', fd: 'kashemir' })], ['handleless']),
+  I('hw_led', 'hallway', L('LED jaqtılıqlı dáliz', 'LED yoritgichli dahliz', 'Прихожая с LED-подсветкой'), 'hightech', [G('prixojka', {}, 'hightech', { led: true })], ['led']),
+  // D. Jatın bólme
+  I('bd_master', 'bedroom', L('Tiykarǵı jatın bólme', 'Asosiy yotoqxona', 'Главная спальня'), 'modern_classic', [G('krovat', { hbt: 'yumsaq' }, 'modern_classic'), G('tumba_kar', {}, 'modern_classic'), G('tumba_kar', {}, 'modern_classic'), G('kupe', {}, 'modern_classic')], ['set']),
+  I('bd_modern', 'bedroom', L('Zamanagóy jatın bólme', 'Zamonaviy yotoqxona', 'Современная спальня'), 'contemporary', [G('krovat', {}, 'contemporary'), G('tumba_kar', {}, 'contemporary'), G('komod', {}, 'contemporary')], ['set']),
+  I('bd_luxury', 'bedroom', L('Lyuks jatın bólme', 'Lyuks yotoqxona', 'Роскошная спальня'), 'luxury', [G('krovat', { hbt: 'yumsaq', hb: 1300 }, 'luxury'), G('tumba_kar', {}, 'luxury'), G('komod', { W: 1400, cols: 2 }, 'luxury')], ['set', 'premium']),
+  I('bd_minimal', 'bedroom', L('Minimalist jatın bólme', 'Minimalist yotoqxona', 'Минималистичная спальня'), 'minimal', [G('krovat', {}, 'minimal'), G('tumba_kar', { base: 'opora' }, 'minimal')], ['set', 'handleless']),
+  I('bd_scandi', 'bedroom', L('Skandinav jatın bólme', 'Skandinav yotoqxona', 'Скандинавская спальня'), 'scandi', [G('krovat', {}, 'scandi'), G('tumba_kar', {}, 'scandi'), G('shkaf', { W: 1200, n: 2 }, 'scandi')], ['set', 'wood']),
+  I('bd_japandi', 'bedroom', L('Japandi jatın bólme', 'Japandi yotoqxona', 'Спальня джапанди'), 'japandi', [G('krovat', { sh: 300 }, 'japandi'), G('tumba_kar', {}, 'japandi')], ['set', 'wood']),
+  I('bd_modclassic', 'bedroom', L('Zamanagóy klassika jatın bólme', 'Zamonaviy klassika yotoqxona', 'Спальня в современной классике'), 'modern_classic', [G('krovat', { hbt: 'yumsaq' }, 'modern_classic'), G('komod', {}, 'modern_classic')], ['set']),
+  I('bd_hotel', 'bedroom', L('Mexmanxana stilindegi jatın bólme', 'Mehmonxona uslubidagi yotoqxona', 'Спальня в гостиничном стиле'), 'contemporary', [G('krovat', { hbt: 'yumsaq', hb: 1300 }, 'contemporary', { led: true }), G('tumba_kar', { base: 'opora' }, 'contemporary')], ['set', 'led']),
+  I('bd_walkin', 'bedroom', L('Garderobı bar jatın bólme', 'Garderobli yotoqxona', 'Спальня с гардеробной'), 'contemporary', [G('krovat', {}, 'contemporary'), G('garderob', {}, 'contemporary', { led: true })], ['set', 'storage']),
+  I('bd_upholstered', 'bedroom', L('Jumsaq krovat', 'Yumshoq krovat', 'Мягкая кровать'), 'modern_classic', [G('krovat', { hbt: 'yumsaq', hb: 1200 }, 'modern_classic')], ['upholstery']),
+  I('bd_floating', 'bedroom', L('«Qalqıp turǵan» krovat', '«Suzuvchi» krovat', 'Парящая кровать'), 'hightech', [G('krovat', { sh: 300 }, 'hightech', { led: true })], ['led', 'floating']),
+  I('bd_smart', 'bedroom', L('Aqıllı jatın bólme', 'Aqlli yotoqxona', 'Умная спальня'), 'hightech', [G('krovat', {}, 'hightech', { led: true }, { sensor: 2 }), G('tumba_kar', {}, 'hightech', { led: true })], ['smart', 'led']),
+  // E. TV zona
+  I('tv_marble', 'tv', L('Mramor TV diywal', 'Marmar TV devor', 'ТВ-стена под мрамор'), 'luxury', [G('tv_wall', { pt: 'mramor' }, 'luxury')], ['marble']),
+  I('tv_wood', 'tv', L('Aǵash TV diywal', 'Yogʻoch TV devor', 'Деревянная ТВ-стена'), 'japandi', [G('tv_wall', { pt: 'tegis' }, 'japandi')], ['wood']),
+  I('tv_slat', 'tv', L('Reykalı TV diywal', 'Reykali TV devor', 'ТВ-стена с рейками'), 'organic', [G('tv_wall', { pt: 'reyka' }, 'organic')], ['slats']),
+  I('tv_floating', 'tv', L('Asılǵan TV tumba', 'Osma TV tumba', 'Подвесная ТВ-тумба'), 'minimal', [G('tumba_tv', { m: 'asqish' }, 'minimal', { led: true })], ['floating', 'led']),
+  I('tv_builtin', 'tv', L('Diywalǵa ornatılǵan TV blok', 'Devorga oʻrnatilgan TV blok', 'Встроенный ТВ-блок'), 'contemporary', [G('tv_wall', { pt: 'tegis', sh: true }, 'contemporary')], ['builtin']),
+  I('tv_fireplace', 'tv', L('Kaminli TV diywal', 'Kaminli TV devor', 'ТВ-стена с камином'), 'modern_classic', [G('tv_wall', { pt: 'mramor', kamin: true }, 'modern_classic')], ['fireplace']),
+  I('tv_led', 'tv', L('LED TV diywal', 'LED TV devor', 'ТВ-стена с LED'), 'hightech', [G('tv_wall', { pt: 'tegis' }, 'hightech', { led: true })], ['led']),
+  I('tv_hidden', 'tv', L('Jasırın TV shkafı', 'Yashirin TV shkafi', 'Скрытый ТВ-шкаф'), 'minimal', [G('shkaf', { W: 1800, H: 2000, n: 3, dr: 0, mez: false }, 'minimal', { hand: 'push' })], ['handleless']),
+  I('tv_minimal', 'tv', L('Minimalist TV diywal', 'Minimalist TV devor', 'Минималистичная ТВ-стена'), 'minimal', [G('tv_wall', { pt: 'tegis', sh: false }, 'minimal')], ['handleless']),
+  I('tv_display', 'tv', L('Lyuks vitrina diywal', 'Lyuks vitrina devor', 'Роскошная витринная стена'), 'luxury', [G('tv_wall', { pt: 'mramor' }, 'luxury', { led: true }), G('vitrina', {}, 'luxury', { led: true })], ['glass', 'led']),
+  I('tv_full', 'tv', L('Pútkil diywal TV blok', 'Toʻliq devor TV blok', 'ТВ-блок во всю стену'), 'italian', [G('tv_wall', { W: 4200, sh: true }, 'italian')], ['storage']),
+  // F. Shkaf hám garderob
+  I('wr_sliding', 'wardrobe', L('Kupe shkaf', 'Kupe shkaf', 'Шкаф-купе'), 'contemporary', [G('kupe', {}, 'contemporary')], ['sliding']),
+  I('wr_hinged', 'wardrobe', L('Esikli shkaf', 'Eshikli shkaf', 'Распашной шкаф'), 'modern_classic', [G('shkaf', {}, 'modern_classic')], ['hinged']),
+  I('wr_walkin', 'wardrobe', L('Garderob bólmesi', 'Garderob xonasi', 'Гардеробная комната'), 'contemporary', [G('garderob', { W: 3000, n: 5 }, 'contemporary', { led: true })], ['open', 'led']),
+  I('wr_open', 'wardrobe', L('Ashıq shkaf', 'Ochiq shkaf', 'Открытый шкаф'), 'scandi', [G('garderob', {}, 'scandi')], ['open']),
+  I('wr_glass', 'wardrobe', L('Shiyshe esikli shkaf', 'Shisha eshikli shkaf', 'Шкаф со стеклянными дверями'), 'italian', [G('shkaf', { mez: false }, 'italian', { ft: 'shiyshe', led: true })], ['glass', 'led']),
+  I('wr_mirror', 'wardrobe', L('Aynalı shkaf', 'Oynali shkaf', 'Зеркальный шкаф'), 'contemporary', [G('kupe', { fill: 'ayna' }, 'contemporary')], ['mirror']),
+  I('wr_builtin', 'wardrobe', L('Diywalǵa ornatılǵan shkaf', 'Devorga oʻrnatilgan shkaf', 'Встроенный шкаф'), 'minimal', [G('kupe', { W: 2700, H: 2700 }, 'minimal')], ['builtin']),
+  I('wr_corner', 'wardrobe', L('Múyesh shkaf', 'Burchak shkaf', 'Угловой шкаф'), 'modern_classic', [G('shkaf_bur', {}, 'modern_classic')], ['corner']),
+  I('wr_hidden', 'wardrobe', L('Jasırın shkaf', 'Yashirin shkaf', 'Скрытый шкаф'), 'minimal', [G('shkaf', { mez: true }, 'minimal', { hand: 'push', fd: 'kashemir' })], ['handleless']),
+  I('wr_led', 'wardrobe', L('LED jaqtılıqlı shkaf', 'LED yoritgichli shkaf', 'Шкаф с LED-подсветкой'), 'hightech', [G('kupe', {}, 'hightech', { led: true }, { sensor: 2 })], ['led']),
+  I('wr_island', 'wardrobe', L('Garderob aralı', 'Garderob oroli', 'Гардеробный остров'), 'luxury', [G('komod', { W: 1400, H: 900, D: 600, cols: 2, base: 'cokol' }, 'luxury')], ['island']),
+  // G. Balalar
+  I('kd_modern', 'kids', L('Zamanagóy balalar bólmesi', 'Zamonaviy bolalar xonasi', 'Современная детская'), 'scandi', [G('krovat', { W: 900 }, 'scandi', { fd: 'shalfey' }), G('stol_jumis', { W: 1000 }, 'scandi', { fd: 'shalfey' }), G('stellaj', {}, 'scandi', { fd: 'shalfey' })], ['set']),
+  I('kd_bunk', 'kids', L('Eki qabatlı krovat', 'Ikki qavatli krovat', 'Двухъярусная кровать'), 'scandi', [G('eki_qabat', {}, 'scandi')], ['bunk']),
+  I('kd_loft', 'kids', L('Joqarı krovat', 'Baland krovat', 'Кровать-чердак'), 'scandi', [G('cherdak', {}, 'scandi')], ['loft']),
+  I('kd_desk', 'kids', L('Sabaq stolı', 'Dars stoli', 'Учебный стол'), 'scandi', [G('stol_jumis', { W: 1000 }, 'scandi')], ['study']),
+  I('kd_toys', 'kids', L('Oyınshıq saqlaw', 'Oʻyinchoq saqlash', 'Хранение игрушек'), 'scandi', [G('stellaj', { H: 1000, sh: 2, n: 3, W: 1200, dz: false }, 'scandi', { fd: 'shalfey' })], ['storage']),
+  I('kd_wardrobe', 'kids', L('Balalar shkafı', 'Bolalar shkafi', 'Детский шкаф'), 'scandi', [G('shkaf', { W: 1200, H: 2000, n: 2 }, 'scandi', { fd: 'shalfey' })], ['storage']),
+  I('kd_play', 'kids', L('Oyın bólmesi mebeli', 'Oʻyin xonasi mebeli', 'Мебель для игровой'), 'scandi', [G('skameyka', {}, 'scandi', { fd: 'krem' }), G('stellaj', { H: 1200, n: 3, W: 1200, dz: false }, 'scandi')], ['set']),
+  I('kd_girl', 'kids', L('Qızlar bólmesi', 'Qizlar xonasi', 'Комната для девочки'), 'neoclassic', [G('krovat', { W: 1200 }, 'neoclassic', { fd: 'pil' }), G('komod', {}, 'neoclassic', { fd: 'pil' })], ['set']),
+  I('kd_boy', 'kids', L('Ul balalar bólmesi', 'Oʻgʻil bolalar xonasi', 'Комната для мальчика'), 'contemporary', [G('cherdak', {}, 'contemporary', { fd: 'kok' })], ['set']),
+  I('kd_teen', 'kids', L('Óspirim bólmesi', 'Oʻsmir xonasi', 'Комната подростка'), 'industrial', [G('krovat', { W: 1200 }, 'industrial'), G('stol_jumis', {}, 'industrial', { led: true })], ['set']),
+  // H. Úy kabineti
+  I('of_exec', 'office', L('Basshı kabineti', 'Rahbar kabineti', 'Кабинет руководителя'), 'luxury', [G('stol_jumis', { W: 1800, D: 800 }, 'luxury'), G('stellaj', { W: 2000, n: 3 }, 'luxury')], ['premium']),
+  I('of_modern', 'office', L('Zamanagóy kabinet', 'Zamonaviy kabinet', 'Современный кабинет'), 'contemporary', [G('stol_jumis', {}, 'contemporary'), G('stellaj', {}, 'contemporary')], ['set']),
+  I('of_minimal', 'office', L('Minimalist kabinet', 'Minimalist kabinet', 'Минималистичный кабинет'), 'minimal', [G('stol_asq', {}, 'minimal')], ['floating']),
+  I('of_luxury', 'office', L('Lyuks kabinet', 'Lyuks kabinet', 'Роскошный кабинет'), 'italian', [G('stol_jumis', { W: 2000, D: 900 }, 'italian'), G('stellaj', { W: 2400, n: 4 }, 'italian', { led: true })], ['premium', 'led']),
+  I('of_corner', 'office', L('Múyesh stol', 'Burchak stol', 'Угловой стол'), 'contemporary', [G('stol_bur', {}, 'contemporary')], ['corner']),
+  I('of_bookshelf', 'office', L('Ornatılǵan kitap stellajı', 'Oʻrnatilgan kitob stellaji', 'Встроенный книжный стеллаж'), 'modern_classic', [G('stellaj', { W: 2400, H: 2600, n: 4 }, 'modern_classic')], ['builtin']),
+  I('of_floating', 'office', L('Asılǵan stol', 'Osma stol', 'Подвесной стол'), 'minimal', [G('stol_asq', {}, 'minimal', { led: true })], ['floating']),
+  I('of_conference', 'office', L('Májilis stolı', 'Majlis stoli', 'Стол для переговоров'), 'contemporary', [G('stol_as', { W: 2400, D: 1100 }, 'contemporary')], ['office']),
+  I('of_computer', 'office', L('Kompyuter stolı', 'Kompyuter stoli', 'Компьютерный стол'), 'contemporary', [G('stol_jumis', { W: 1400 }, 'contemporary', {}, { kabel: 2 })], ['study']),
+  // I. Vanna
+  I('bt_floating', 'bathroom', L('Asılǵan vanna tumbası', 'Osma vanna tumbasi', 'Подвесная тумба'), 'minimal', [G('vanna', {}, 'minimal', { bm: 'mdf18' })], ['floating', 'moist']),
+  I('bt_double', 'bathroom', L('Eki rakovinalı tumba', 'Ikki rakovinali tumba', 'Тумба с двумя раковинами'), 'contemporary', [G('vanna', { W: 1400, rk: '2' }, 'contemporary', { bm: 'mdf18' })], ['moist']),
+  I('bt_ledmirror', 'bathroom', L('LED aynalı shkafsha', 'LED oynali shkafcha', 'Зеркальный шкаф с LED'), 'hightech', [G('ayna_shkaf', {}, 'hightech', { led: true, bm: 'mdf18' })], ['led', 'mirror']),
+  I('bt_minimal', 'bathroom', L('Minimalist vanna shkafı', 'Minimalist vanna shkafi', 'Минималистичный шкаф для ванной'), 'minimal', [G('vanna', { typ: 'esik' }, 'minimal', { hand: 'push', bm: 'mdf18' })], ['handleless', 'moist']),
+  I('bt_marble', 'bathroom', L('Mramor ústli tumba', 'Marmar ustli tumba', 'Тумба с мраморной столешницей'), 'luxury', [G('vanna', { W: 1000 }, 'luxury', { bm: 'mdf18' })], ['marble', 'moist']),
+  I('bt_tall', 'bathroom', L('Biyik saqlaw shkafı', 'Baland saqlash shkafi', 'Высокий пенал'), 'contemporary', [G('vanna_qalam', {}, 'contemporary', { bm: 'mdf18' })], ['storage', 'moist']),
+  I('bt_hidden', 'bathroom', L('Jasırın saqlaw', 'Yashirin saqlash', 'Скрытое хранение'), 'minimal', [G('vanna_qalam', { W: 500 }, 'minimal', { hand: 'push', bm: 'mdf18' })], ['handleless', 'moist']),
+  // J. As bólmesi
+  I('dn_luxury', 'dining', L('Lyuks as stolı', 'Lyuks ovqat stoli', 'Роскошный обеденный стол'), 'luxury', [G('stol_as', { W: 2200, D: 1000 }, 'luxury')], ['premium']),
+  I('dn_modern', 'dining', L('Zamanagóy as stolı', 'Zamonaviy ovqat stoli', 'Современный обеденный стол'), 'contemporary', [G('stol_as', {}, 'contemporary')], []),
+  I('dn_marble', 'dining', L('Mramor as stolı', 'Marmar ovqat stoli', 'Мраморный обеденный стол'), 'luxury', [G('stol_as', { W: 1800 }, 'luxury', { kd: 'mramor_aq' })], ['marble']),
+  I('dn_wood', 'dining', L('Aǵash as stolı', 'Yogʻoch ovqat stoli', 'Деревянный обеденный стол'), 'japandi', [G('stol_as', {}, 'japandi', { bm: 'fanera18', kd: 'emen_t' })], ['wood']),
+  I('dn_glass', 'dining', L('Shiyshe as stolı', 'Shisha ovqat stoli', 'Стеклянный обеденный стол'), 'contemporary', null, ['glass'], [3500000, 9000000]),
+  I('dn_round', 'dining', L('Dóńgelek as stolı', 'Dumaloq ovqat stoli', 'Круглый обеденный стол'), 'scandi', [G('stol_as', { sh: 'dom', W: 1100 }, 'scandi')], ['round']),
+  I('dn_ext', 'dining', L('Uzaytılatuǵın as stolı', 'Uzaytiriladigan ovqat stoli', 'Раздвижной обеденный стол'), 'modern_classic', [G('stol_as', { ext: true }, 'modern_classic')], ['extendable']),
+  I('dn_bar', 'dining', L('Bar stolı', 'Bar stoli', 'Барный стол'), 'industrial', [G('stol_as', { H: 1050, W: 1200, D: 600 }, 'industrial')], ['bar']),
+  I('dn_display', 'dining', L('As bólmesi vitrinası', 'Ovqatlanish xonasi vitrinasi', 'Витрина для столовой'), 'modern_classic', [G('vitrina', {}, 'modern_classic', { led: true })], ['glass', 'led']),
+  // K. Balkon
+  I('bl_furniture', 'balcony', L('Balkon mebeli', 'Balkon mebeli', 'Мебель для балкона'), 'scandi', [G('skameyka', { W: 1000 }, 'scandi', { bm: 'mdf18' }), G('stellaj', { W: 600, H: 1600, n: 1, dz: false }, 'scandi', { bm: 'mdf18' })], ['moist']),
+  I('bl_sofa', 'balcony', L('Sırtqı dıvan', 'Tashqi divan', 'Уличный диван'), 'organic', null, ['upholstery'], [6000000, 18000000]),
+  I('bl_rattan', 'balcony', L('Rotang mebel', 'Rotang mebel', 'Мебель из ротанга'), 'organic', null, ['rattan'], [4000000, 15000000]),
+  I('bl_dining', 'balcony', L('Terrasa as toplamı', 'Terrasa ovqat toʻplami', 'Обеденный комплект для террасы'), 'organic', null, ['set'], [5000000, 20000000]),
+  I('bl_bench', 'balcony', L('Saqlaw orınlı skameyka', 'Saqlash joyli skameyka', 'Скамья с хранением'), 'scandi', [G('skameyka', {}, 'scandi', { bm: 'mdf18' })], ['storage']),
+  I('bl_kitchen', 'balcony', L('Sırttaǵı as úy', 'Tashqi oshxona', 'Уличная кухня'), 'industrial', [G('asuy_set', { W1: 2400, up: false, tall: false }, 'industrial', { bm: 'mdf18', tt: 'top_kera' })], ['moist']),
+  I('bl_lounge', 'balcony', L('Dem alıw mebeli', 'Dam olish mebeli', 'Лаунж-мебель'), 'organic', null, ['upholstery'], [8000000, 25000000]),
+  // L. Qosımsha
+  I('ex_panels', 'extra', L('Dekorativ diywal panelleri', 'Dekorativ devor panellari', 'Декоративные стеновые панели'), 'modern_classic', [G('panel', { pt: 'tegis' }, 'modern_classic')], ['panel']),
+  I('ex_mdf', 'extra', L('MDF panelleri', 'MDF panellari', 'МДФ-панели'), 'contemporary', [G('panel', { pt: 'tegis' }, 'contemporary', { ft: 'mdf_p' })], ['panel']),
+  I('ex_slat', 'extra', L('Aǵash reykalı paneller', 'Yogʻoch reykali panellar', 'Реечные панели'), 'japandi', [G('panel', { pt: 'reyka' }, 'japandi')], ['slats']),
+  I('ex_hiddendoor', 'extra', L('Jasırın esik', 'Yashirin eshik', 'Скрытая дверь'), 'minimal', null, ['handleless'], [3500000, 9000000]),
+  I('ex_floating', 'extra', L('Asılǵan polkalar', 'Osma polkalar', 'Навесные полки'), 'minimal', [G('polka_asq', {}, 'minimal')], ['floating']),
+  I('ex_display', 'extra', L('Kórsetiw polkaları', 'Koʻrgazma polkalari', 'Демонстрационные полки'), 'contemporary', [G('stellaj', { dz: false, n: 3, W: 1500 }, 'contemporary')], ['open']),
+  I('ex_led', 'extra', L('LED polkalar', 'LED polkalar', 'Полки с LED'), 'hightech', [G('polka_asq', {}, 'hightech', { led: true })], ['led']),
+  I('ex_bar', 'extra', L('Bar stoykası', 'Bar stoykasi', 'Барная стойка'), 'industrial', [G('bar', {}, 'industrial')], ['bar']),
+  I('ex_minibar', 'extra', L('Mini bar', 'Mini bar', 'Мини-бар'), 'artdeco', [G('vitrina', { W: 800, H: 1600 }, 'artdeco', { led: true })], ['glass', 'led']),
+  I('ex_fireplace', 'extra', L('Kamin mebeli', 'Kamin mebeli', 'Каминная мебель'), 'modern_classic', [G('tv_wall', { pt: 'mramor', kamin: true, sh: false }, 'modern_classic')], ['fireplace']),
+  I('ex_custom', 'extra', L('Jeke buyırtpa mebel', 'Individual buyurtma mebel', 'Мебель на заказ'), 'contemporary', [G('shkaf', {}, 'contemporary')], ['custom'])
+];
+
+module.exports = { categories, items, ST };

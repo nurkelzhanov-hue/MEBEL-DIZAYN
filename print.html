@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mebel Studio — PDF</title>
+<style>
+body{font:13px/1.45 Arial,sans-serif;color:#1d1d1d;max-width:1060px;margin:20px auto;padding:0 16px;background:#fff}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:22px 0 8px;border-bottom:2px solid #9c7a4f;padding-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:6px 0}td,th{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{background:#f3efe9}td.r{text-align:right;white-space:nowrap}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}figure{margin:0;border:1px solid #ddd;padding:6px;break-inside:avoid}figcaption{font-weight:700;font-size:11px;margin-bottom:4px}svg{width:100%;height:auto}
+.bar{position:sticky;top:0;background:#fff;padding:8px 0;border-bottom:1px solid #eee;display:flex;gap:10px;align-items:center}
+button{font:600 14px Arial;padding:10px 16px;border-radius:999px;border:1px solid #2b2a28;background:#2b2a28;color:#fff;cursor:pointer}
+.note{color:#666;font-size:12px}@media print{.bar{display:none}.pb{break-before:page}}
+</style>
+</head>
+<body>
+<div class="bar"><button id="pr">PDF / Print</button><span class="note" id="hint"></span></div>
+<div id="doc">…</div>
+<script src="/js/engine.js"></script>
+<script src="/js/print.js"></script>
+</body>
+</html>
