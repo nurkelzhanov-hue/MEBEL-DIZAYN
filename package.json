@@ -4,11 +4,14 @@
   "private": true,
   "description": "Mebel Studio — Telegram Mini App: 3D mebel dizaynı, sızılma, raskroy, baha, buyırtpa hám admin panel",
   "main": "server.js",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "start": "node --no-warnings server.js",
     "seed": "node --no-warnings server.js --seed-only",
     "reseed": "node --no-warnings server.js --reseed --seed-only",
-    "i18n": "python3 tools/i18n_src.py"
+    "i18n": "python3 tools/i18n_src.py",
+    "test": "node --test"
   }
 }

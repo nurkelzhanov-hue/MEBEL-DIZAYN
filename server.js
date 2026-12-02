@@ -32,11 +32,13 @@ const CFG = {
   aiKey: process.env.ANTHROPIC_API_KEY || '',
   aiModel: process.env.AI_MODEL || 'claude-sonnet-5-5',
   aiUrl: process.env.AI_API_URL || 'https://api.anthropic.com/v1/messages',
-  aiDaily: +process.env.AI_DAILY_LIMIT || 20
+  aiDaily: +process.env.AI_DAILY_LIMIT || 20,
+  trustProxy: process.env.TRUST_PROXY === '1'
 };
 fs.mkdirSync(path.join(CFG.uploadDir, 'p'), { recursive: true });
 const db = open(CFG.dbFile);
 const seeded = seed(db, require('./content/seed'), process.argv.includes('--reseed'));
+try { const nt = require('./lib/db').migrateTerms(db); if (nt) console.log('Atamalar jańalandı:', nt); } catch (e) { console.error('migrateTerms', e.message); }
 if (seeded) console.log(`Baslanǵısh kontent jazıldı: ${seeded} jazba`);
 if (process.argv.includes('--seed-only')) process.exit(0);
 
@@ -248,6 +250,23 @@ on('GET', '/api/admin/stats', (req) => {
   const c = q => db.prepare(q).get().c;
   return { users: c('SELECT COUNT(*) c FROM users'), projects: c('SELECT COUNT(*) c FROM projects'), orders: c('SELECT COUNT(*) c FROM orders'), newOrders: c("SELECT COUNT(*) c FROM orders WHERE status = 'new'") };
 });
+// JSON backup for the owner's personal workspace. Exports structured records and references to uploaded images.
+on('GET', '/api/admin/backup', (req) => {
+  const u = auth(req, true); can(u, 'stats');
+  const stamp = new Date().toISOString();
+  const rows = (sql, ...args) => db.prepare(sql).all(...args);
+  return {
+    app: 'Mebel Studio',
+    format: 1,
+    created_at: stamp,
+    owner: pubUser(u),
+    content: contentAll(),
+    rooms: rows('SELECT id, name, data, created_at, updated_at FROM rooms WHERE user_id = ? ORDER BY id', u.id).map(outRow),
+    projects: rows('SELECT id, name, data, created_at, updated_at FROM projects WHERE user_id = ? ORDER BY id', u.id).map(outRow),
+    orders: rows('SELECT id, project_id, name, phone, comment, snapshot, total, status, admin_note, created_at, updated_at FROM orders WHERE user_id = ? ORDER BY id', u.id).map(r => Object.assign({}, r, { snapshot: parse(r.snapshot) })),
+    photos: rows('SELECT name, created_at FROM photos WHERE user_id = ? ORDER BY created_at', u.id)
+  };
+});
 on('GET', '/api/admin/orders', (req) => {
   const u = auth(req, true); can(u, 'orders');
   return db.prepare('SELECT o.*, u.name AS user_name, u.username, u.tg_id FROM orders o JOIN users u ON u.id = o.user_id ORDER BY o.id DESC LIMIT 500').all().map(r => Object.assign(r, { snapshot: parse(r.snapshot) }));
@@ -349,13 +368,16 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 const SEC = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
-  'content-security-policy': "default-src 'self'; script-src 'self' https://telegram.org https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'self' https://web.telegram.org https://*.telegram.org"
+  'content-security-policy': "default-src 'self'; script-src 'self' https://telegram.org https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob: mediastream:; frame-ancestors 'self' https://web.telegram.org https://*.telegram.org"
 };
 function serveStatic(req, res, urlPath) {
   let base = PUB, rel = urlPath;
   if (urlPath.startsWith('/uploads/')) { base = CFG.uploadDir; rel = urlPath.slice(8); }
-  let file = path.normalize(path.join(base, decodeURIComponent(rel)));
-  if (!file.startsWith(base)) return send(res, 403, { error: 'forbidden' });
+  let decoded;
+  try { decoded = decodeURIComponent(rel); } catch { return send(res, 400, { error: 'bad_path' }); }
+  const file = path.resolve(base, decoded.replace(/^[/\\\\]+/, ''));
+  const relative = path.relative(path.resolve(base), file);
+  if (relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative)) return send(res, 403, { error: 'forbidden' });
   if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) {
     if (base !== PUB || path.extname(urlPath)) return send(res, 404, { error: 'not_found' });
     file = path.join(PUB, 'index.html');
@@ -368,7 +390,10 @@ function serveStatic(req, res, urlPath) {
 /* ---------- server ---------- */
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
-  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  // Forwarded headers are client-controlled unless a trusted proxy is explicitly configured.
+  // TRUST_PROXY=1 bolsa (nginx artında), eń oń jaqtaǵı IP alınadı — onı nginx ózi qosadı, klient ózgerte almaydı.
+  const xff = CFG.trustProxy ? String(req.headers['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean).pop() : '';
+  const ip = String(xff || req.socket.remoteAddress || 'unknown');
   try {
     if (!url.pathname.startsWith('/api/')) {
       if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'method' });
